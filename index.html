@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Shula Mulenga Brown — Thread, Land, Story</title>
+<meta name="description" content="A tribute to Shula Mulenga Brown — Winnipeg-based African textile artist working in embroidery, thread, and one-of-a-kind handcrafted pieces." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bone: #F1E7D4;
+    --bone-warm: #E9DCC4;
+    --ink: #1C1612;
+    --ink-soft: #3A2E26;
+    --thread-indigo: #1F3851;
+    --thread-teal: #2E5C66;
+    --ochre: #C58A3A;
+    --terracotta: #B25437;
+    --moss: #5E6A3A;
+    --cream: #FAF3E4;
+    --shadow: rgba(28,22,18,.08);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bone);
+    color: var(--ink);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-weight: 400;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    background-image:
+      radial-gradient(circle at 15% 12%, rgba(178,84,55,.05) 0, transparent 35%),
+      radial-gradient(circle at 85% 80%, rgba(31,56,81,.05) 0, transparent 40%),
+      repeating-linear-gradient(0deg, transparent 0, transparent 3px, rgba(28,22,18,.012) 3px, rgba(28,22,18,.012) 4px),
+      repeating-linear-gradient(90deg, transparent 0, transparent 3px, rgba(28,22,18,.012) 3px, rgba(28,22,18,.012) 4px);
+  }
+  .serif { font-family: 'Cormorant Garamond', 'Times New Roman', serif; }
+  .container { max-width: 1180px; margin: 0 auto; padding: 0 32px; }
+  @media (max-width: 640px) { .container { padding: 0 22px; } }
+
+  /* ── STITCHED BORDER UTILITY ───────────────────────────────── */
+  .stitch-top { border-top: 1px dashed var(--ink); border-image: none; }
+  .stitch-bottom { border-bottom: 1px dashed var(--ink); }
+  .thread-divider {
+    height: 1px;
+    background-image: linear-gradient(90deg, var(--ink) 50%, transparent 0);
+    background-size: 10px 1px;
+    background-repeat: repeat-x;
+    opacity: .35;
+    margin: 0 auto;
+  }
+
+  /* ── NAV ─────────────────────────────────────────────────────── */
+  nav.top {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+    backdrop-filter: blur(14px) saturate(140%);
+    background: rgba(241,231,212,.78);
+    border-bottom: 1px dashed rgba(28,22,18,.22);
+  }
+  nav.top .row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 32px;
+  }
+  nav.top .mark {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px; font-weight: 600; letter-spacing: .02em;
+  }
+  nav.top .mark em { font-style: italic; color: var(--terracotta); }
+  nav.top ul { display: flex; gap: 28px; list-style: none; }
+  nav.top a {
+    color: var(--ink-soft); text-decoration: none;
+    font-size: 13px; letter-spacing: .14em; text-transform: uppercase;
+    transition: color .25s;
+  }
+  nav.top a:hover { color: var(--terracotta); }
+  @media (max-width: 720px) { nav.top ul { display: none; } }
+
+  /* ── HERO ───────────────────────────────────────────────────── */
+  header.hero {
+    min-height: 100vh; padding: 140px 0 80px;
+    display: flex; flex-direction: column; justify-content: center;
+    position: relative;
+  }
+  .hero-grid {
+    display: grid; grid-template-columns: 1.2fr 1fr; gap: 64px; align-items: center;
+  }
+  @media (max-width: 880px) { .hero-grid { grid-template-columns: 1fr; gap: 48px; } }
+
+  .hero-eyebrow {
+    font-size: 11px; letter-spacing: .35em; text-transform: uppercase;
+    color: var(--terracotta); font-weight: 500; margin-bottom: 32px;
+    display: inline-flex; align-items: center; gap: 14px;
+  }
+  .hero-eyebrow::before {
+    content: ""; width: 38px; height: 1px;
+    background: var(--terracotta);
+  }
+
+  h1.hero-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(56px, 9vw, 124px);
+    line-height: .94; letter-spacing: -.02em;
+    font-weight: 500; color: var(--ink);
+    margin-bottom: 24px;
+  }
+  h1.hero-name em {
+    font-style: italic; color: var(--terracotta);
+    display: block; font-size: .82em; padding-left: 1.2em;
+  }
+
+  .hero-tag {
+    font-size: 19px; line-height: 1.55; max-width: 480px;
+    color: var(--ink-soft); margin-bottom: 40px;
+  }
+  .hero-tag strong { color: var(--ink); font-weight: 500; }
+
+  .hero-meta {
+    display: flex; flex-wrap: wrap; gap: 32px; padding-top: 28px;
+    border-top: 1px dashed rgba(28,22,18,.25);
+  }
+  .hero-meta dt {
+    font-size: 10.5px; letter-spacing: .25em; text-transform: uppercase;
+    color: var(--ink-soft); opacity: .65; margin-bottom: 6px;
+  }
+  .hero-meta dd { font-family: 'Cormorant Garamond', serif; font-size: 22px; color: var(--ink); }
+
+  /* The "embroidered sampler" in the right column of the hero */
+  .sampler {
+    aspect-ratio: 4 / 5;
+    width: 100%;
+    background: var(--cream);
+    border-radius: 2px;
+    box-shadow: 0 28px 60px -28px rgba(28,22,18,.28), 0 1px 0 rgba(28,22,18,.06);
+    position: relative; overflow: hidden;
+    padding: 18px;
+  }
+  .sampler::before {
+    content: ""; position: absolute; inset: 14px;
+    border: 1px dashed rgba(28,22,18,.55);
+    pointer-events: none;
+  }
+  .sampler svg { width: 100%; height: 100%; display: block; }
+
+  /* ── SECTIONS ───────────────────────────────────────────────── */
+  section {
+    padding: 120px 0; position: relative;
+  }
+  .section-eyebrow {
+    font-size: 11px; letter-spacing: .35em; text-transform: uppercase;
+    color: var(--terracotta); font-weight: 500;
+    display: inline-flex; align-items: center; gap: 14px; margin-bottom: 22px;
+  }
+  .section-eyebrow::before {
+    content: ""; width: 28px; height: 1px; background: var(--terracotta);
+  }
+  h2.section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(40px, 5.6vw, 72px);
+    line-height: 1.02; letter-spacing: -.015em; font-weight: 500;
+    margin-bottom: 28px;
+  }
+  h2.section-title em { font-style: italic; color: var(--terracotta); }
+
+  /* ── STATEMENT ─────────────────────────────────────────────── */
+  .statement {
+    display: grid; grid-template-columns: 1fr 2fr; gap: 80px; align-items: start;
+  }
+  @media (max-width: 880px) { .statement { grid-template-columns: 1fr; gap: 32px; } }
+  .statement-body {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px; line-height: 1.5; color: var(--ink);
+    font-weight: 400;
+  }
+  .statement-body p + p { margin-top: 22px; }
+  .statement-body em { color: var(--terracotta); }
+  .pull {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic; font-size: 19px; color: var(--ink-soft);
+    padding-left: 18px; border-left: 2px solid var(--ochre);
+    margin-top: 38px;
+  }
+
+  /* ── THE THREE PANELS (Thread / Land / Figure) ─────────────── */
+  .panels {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px;
+  }
+  @media (max-width: 980px) { .panels { grid-template-columns: 1fr; } }
+
+  .panel {
+    background: var(--cream);
+    border-radius: 2px;
+    padding: 32px 30px 36px;
+    box-shadow: 0 22px 50px -32px rgba(28,22,18,.32);
+    position: relative;
+    transition: transform .5s cubic-bezier(.2,.7,.2,1), box-shadow .5s;
+  }
+  .panel:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 38px 70px -36px rgba(28,22,18,.42);
+  }
+  .panel::after {
+    content: ""; position: absolute; inset: 14px;
+    border: 1px dashed rgba(28,22,18,.32);
+    pointer-events: none;
+  }
+  .panel-art {
+    aspect-ratio: 1; width: 100%; margin-bottom: 28px;
+    position: relative; z-index: 1;
+  }
+  .panel-art svg { width: 100%; height: 100%; display: block; }
+  .panel-num {
+    font-family: 'Cormorant Garamond', serif; font-style: italic;
+    font-size: 14px; color: var(--ochre); margin-bottom: 6px;
+    position: relative; z-index: 1;
+  }
+  .panel-title {
+    font-family: 'Cormorant Garamond', serif; font-size: 30px;
+    font-weight: 500; margin-bottom: 12px; color: var(--ink);
+    position: relative; z-index: 1;
+  }
+  .panel-body {
+    font-size: 15px; color: var(--ink-soft); line-height: 1.65;
+    position: relative; z-index: 1;
+  }
+
+  /* ── PALETTE STRIP ─────────────────────────────────────────── */
+  .palette {
+    padding: 90px 0;
+    background: var(--cream);
+    border-top: 1px dashed rgba(28,22,18,.25);
+    border-bottom: 1px dashed rgba(28,22,18,.25);
+  }
+  .palette-grid {
+    display: grid; grid-template-columns: repeat(6, 1fr); gap: 0;
+    margin-top: 36px;
+  }
+  @media (max-width: 720px) { .palette-grid { grid-template-columns: repeat(3, 1fr); } }
+  .swatch {
+    aspect-ratio: 1; position: relative;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 18px; color: var(--cream);
+    font-size: 11px; letter-spacing: .18em; text-transform: uppercase;
+  }
+  .swatch.dark { color: var(--cream); }
+  .swatch.light { color: var(--ink); }
+  .swatch span:last-child {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic; font-size: 14px;
+    letter-spacing: 0; text-transform: none;
+    opacity: .8; margin-top: 4px;
+  }
+
+  /* ── QUOTE BAND ────────────────────────────────────────────── */
+  .quote-band { padding: 140px 0; text-align: center; }
+  .quote-band blockquote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(28px, 4vw, 46px);
+    line-height: 1.25; max-width: 880px; margin: 0 auto;
+    font-style: italic; color: var(--ink);
+  }
+  .quote-band blockquote::before {
+    content: "“"; display: block; font-size: 80px; line-height: .5;
+    color: var(--terracotta); margin-bottom: 32px;
+  }
+  .quote-band cite {
+    display: block; margin-top: 36px; font-style: normal;
+    font-size: 12px; letter-spacing: .3em; text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  /* ── FOOTER ────────────────────────────────────────────────── */
+  footer {
+    padding: 80px 0 50px;
+    background: var(--ink);
+    color: var(--bone);
+    position: relative;
+  }
+  footer::before {
+    content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+    background-image: linear-gradient(90deg, var(--bone) 50%, transparent 0);
+    background-size: 8px 1px; background-repeat: repeat-x; opacity: .4;
+  }
+  footer .row { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: end; }
+  @media (max-width: 720px) { footer .row { grid-template-columns: 1fr; gap: 24px; } }
+  footer h3 {
+    font-family: 'Cormorant Garamond', serif; font-weight: 500;
+    font-size: clamp(28px, 4vw, 42px); line-height: 1.1; margin-bottom: 14px;
+  }
+  footer h3 em { color: var(--ochre); font-style: italic; }
+  footer p { color: rgba(241,231,212,.7); max-width: 460px; font-size: 15px; }
+  footer .links {
+    display: flex; flex-direction: column; gap: 12px; align-items: flex-start;
+  }
+  @media (min-width: 721px) { footer .links { align-items: flex-end; } }
+  footer a {
+    color: var(--bone); text-decoration: none;
+    font-size: 13px; letter-spacing: .18em; text-transform: uppercase;
+    padding-bottom: 3px; border-bottom: 1px dashed rgba(241,231,212,.4);
+    transition: color .25s, border-color .25s;
+  }
+  footer a:hover { color: var(--ochre); border-color: var(--ochre); }
+  footer small {
+    display: block; margin-top: 56px; padding-top: 24px;
+    border-top: 1px dashed rgba(241,231,212,.18);
+    font-size: 11px; letter-spacing: .2em; text-transform: uppercase;
+    color: rgba(241,231,212,.45);
+  }
+
+  /* ── REVEAL ON SCROLL ──────────────────────────────────────── */
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .9s ease, transform .9s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+</style>
+</head>
+<body>
+
+<nav class="top">
+  <div class="row">
+    <div class="mark">Shula <em>Mulenga</em> Brown</div>
+    <ul>
+      <li><a href="#statement">Statement</a></li>
+      <li><a href="#motifs">Motifs</a></li>
+      <li><a href="#palette">Palette</a></li>
+      <li><a href="https://www.mulenga.ca/" target="_blank" rel="noopener">Shop</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container hero-grid">
+    <div class="reveal in">
+      <div class="hero-eyebrow">Winnipeg · Textile · One of a kind</div>
+      <h1 class="hero-name">Thread,<em>land,</em>story.</h1>
+      <p class="hero-tag">
+        <strong>Shula Mulenga Brown</strong> stitches an inheritance into being —
+        embroidery, abstract textile, and hand-pulled thread, made one piece at a time
+        from a Winnipeg studio and rooted in an African creative tradition.
+      </p>
+      <dl class="hero-meta">
+        <div><dt>Discipline</dt><dd>Embroidery · Textile · Abstract</dd></div>
+        <div><dt>Studio</dt><dd>Winnipeg, MB</dd></div>
+        <div><dt>Edition</dt><dd>Each piece is one of one</dd></div>
+      </dl>
+    </div>
+
+    <div class="reveal in">
+      <div class="sampler" aria-hidden="true">
+        <svg viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg">
+          <!-- background weave -->
+          <defs>
+            <pattern id="weave" x="0" y="0" width="6" height="6" patternUnits="userSpaceOnUse">
+              <rect width="6" height="6" fill="#FAF3E4"/>
+              <path d="M0 3 L6 3" stroke="#E9DCC4" stroke-width=".6"/>
+              <path d="M3 0 L3 6" stroke="#E9DCC4" stroke-width=".6"/>
+            </pattern>
+            <pattern id="stitch" x="0" y="0" width="8" height="1" patternUnits="userSpaceOnUse">
+              <rect width="4" height="1" fill="#1C1612"/>
+            </pattern>
+          </defs>
+          <rect width="400" height="500" fill="url(#weave)"/>
+
+          <!-- mountains: long couching stitch -->
+          <g stroke="#1F3851" fill="none" stroke-width="2.5" stroke-linecap="round">
+            <path d="M30 320 L120 220 L180 280 L250 200 L310 260 L370 230"
+                  stroke-dasharray="6 4"/>
+            <path d="M30 340 L100 270 L170 310 L240 250 L300 290 L370 270"
+                  stroke="#2E5C66" stroke-dasharray="4 5" stroke-width="2"/>
+          </g>
+
+          <!-- sun / moon -->
+          <circle cx="305" cy="115" r="34" fill="none" stroke="#C58A3A" stroke-width="2.5" stroke-dasharray="3 4"/>
+          <circle cx="305" cy="115" r="22" fill="#C58A3A" opacity=".25"/>
+
+          <!-- field: horizontal couching -->
+          <g stroke="#5E6A3A" stroke-width="1.6" stroke-linecap="round">
+            <path d="M30 380 L370 380" stroke-dasharray="3 6"/>
+            <path d="M30 395 L370 395" stroke-dasharray="5 4"/>
+            <path d="M30 410 L370 410" stroke-dasharray="2 8"/>
+            <path d="M30 425 L370 425" stroke-dasharray="4 5"/>
+            <path d="M30 440 L370 440" stroke-dasharray="3 7"/>
+          </g>
+
+          <!-- a single embroidered figure outline -->
+          <g stroke="#B25437" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="80" cy="160" r="14" stroke-dasharray="3 3"/>
+            <path d="M80 174 L80 230 L65 285 M80 230 L95 285" stroke-dasharray="4 3"/>
+            <path d="M55 195 L80 215 L105 195" stroke-dasharray="3 3"/>
+          </g>
+
+          <!-- knotted seed dots -->
+          <g fill="#B25437">
+            <circle cx="200" cy="160" r="2.2"/>
+            <circle cx="220" cy="155" r="2.2"/>
+            <circle cx="240" cy="165" r="2.2"/>
+            <circle cx="260" cy="158" r="2.2"/>
+            <circle cx="210" cy="175" r="2.2"/>
+            <circle cx="232" cy="178" r="2.2"/>
+            <circle cx="252" cy="172" r="2.2"/>
+          </g>
+
+          <!-- ground line -->
+          <path d="M20 460 L380 460" stroke="#1C1612" stroke-width="1" stroke-dasharray="10 4" opacity=".5"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="statement" class="reveal">
+  <div class="container statement">
+    <div>
+      <div class="section-eyebrow">The Statement</div>
+      <h2 class="section-title">Stitched, not<em> spoken.</em></h2>
+    </div>
+    <div>
+      <div class="statement-body">
+        <p>Each piece is a small inheritance — a quiet conversation between hand, thread, and the long memory of an African creative tradition carried across an ocean and a prairie.</p>
+        <p>The work is <em>intimate by design</em>. A single stitch is too small to mean anything; a thousand together become a face, a field, a horizon, a story.</p>
+        <p>Nothing here is reproduced. Each work is one of one — slow, dimensional, and finished only when the surface tells you it is.</p>
+      </div>
+      <div class="pull">
+        “The thread doesn't just hold the cloth together. It holds the maker, the moment, and the meaning together too.”
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="container"><div class="thread-divider"></div></div>
+
+<section id="motifs">
+  <div class="container">
+    <div class="section-eyebrow">The Motifs</div>
+    <h2 class="section-title">Three things the work<em> keeps returning to.</em></h2>
+
+    <div class="panels" style="margin-top: 56px;">
+      <!-- THE THREAD -->
+      <div class="panel reveal">
+        <div class="panel-art">
+          <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <pattern id="thread-bg" x="0" y="0" width="4" height="4" patternUnits="userSpaceOnUse">
+                <rect width="4" height="4" fill="#FAF3E4"/>
+                <path d="M0 2 L4 2" stroke="#E9DCC4" stroke-width=".4"/>
+              </pattern>
+            </defs>
+            <rect width="200" height="200" fill="url(#thread-bg)"/>
+            <!-- curled threads -->
+            <g fill="none" stroke-width="2.4" stroke-linecap="round">
+              <path d="M20 60 Q 60 30, 100 60 T 180 60" stroke="#B25437" stroke-dasharray="5 4"/>
+              <path d="M20 90 Q 60 60, 100 90 T 180 90" stroke="#1F3851" stroke-dasharray="3 5"/>
+              <path d="M20 120 Q 60 90, 100 120 T 180 120" stroke="#C58A3A" stroke-dasharray="4 3"/>
+              <path d="M20 150 Q 60 120, 100 150 T 180 150" stroke="#2E5C66" stroke-dasharray="6 3"/>
+            </g>
+            <!-- knot -->
+            <circle cx="100" cy="105" r="5" fill="#1C1612"/>
+            <circle cx="100" cy="105" r="2" fill="#FAF3E4"/>
+          </svg>
+        </div>
+        <div class="panel-num">i.</div>
+        <h3 class="panel-title">The Thread</h3>
+        <p class="panel-body">Raised, dimensional, sometimes pulled tight and sometimes left loose enough to catch the light. The stitch itself is the subject before any image appears.</p>
+      </div>
+
+      <!-- THE LAND -->
+      <div class="panel reveal">
+        <div class="panel-art">
+          <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <pattern id="land-bg" x="0" y="0" width="4" height="4" patternUnits="userSpaceOnUse">
+                <rect width="4" height="4" fill="#FAF3E4"/>
+                <path d="M0 2 L4 2" stroke="#E9DCC4" stroke-width=".4"/>
+              </pattern>
+            </defs>
+            <rect width="200" height="200" fill="url(#land-bg)"/>
+            <!-- sun -->
+            <circle cx="150" cy="50" r="22" fill="none" stroke="#C58A3A" stroke-width="2" stroke-dasharray="3 3"/>
+            <circle cx="150" cy="50" r="14" fill="#C58A3A" opacity=".3"/>
+            <!-- mountains -->
+            <path d="M10 130 L50 80 L80 110 L120 70 L160 100 L190 85"
+                  fill="none" stroke="#1F3851" stroke-width="2.4" stroke-dasharray="5 3" stroke-linejoin="round"/>
+            <path d="M10 150 L40 110 L80 130 L120 95 L160 120 L190 110"
+                  fill="none" stroke="#2E5C66" stroke-width="2" stroke-dasharray="3 4" stroke-linejoin="round"/>
+            <!-- fields -->
+            <g stroke="#5E6A3A" stroke-width="1.4" stroke-linecap="round">
+              <path d="M10 170 L190 170" stroke-dasharray="3 5"/>
+              <path d="M10 180 L190 180" stroke-dasharray="5 3"/>
+              <path d="M10 190 L190 190" stroke-dasharray="2 6"/>
+            </g>
+          </svg>
+        </div>
+        <div class="panel-num">ii.</div>
+        <h3 class="panel-title">The Land</h3>
+        <p class="panel-body">Mountains, fields, and rivers translated into stitch — landscape not as a place observed, but as a place remembered, every contour traced by the hand.</p>
+      </div>
+
+      <!-- THE FIGURE -->
+      <div class="panel reveal">
+        <div class="panel-art">
+          <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <pattern id="figure-bg" x="0" y="0" width="4" height="4" patternUnits="userSpaceOnUse">
+                <rect width="4" height="4" fill="#FAF3E4"/>
+                <path d="M0 2 L4 2" stroke="#E9DCC4" stroke-width=".4"/>
+              </pattern>
+            </defs>
+            <rect width="200" height="200" fill="url(#figure-bg)"/>
+            <!-- abstract figure -->
+            <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <!-- head -->
+              <ellipse cx="100" cy="60" rx="22" ry="26"
+                       stroke="#B25437" stroke-width="2.4" stroke-dasharray="4 3"/>
+              <!-- body / shoulders -->
+              <path d="M70 90 Q 100 100, 130 90 L 150 170 L 50 170 Z"
+                    stroke="#1F3851" stroke-width="2.4" stroke-dasharray="5 3"/>
+              <!-- pattern bands across the body -->
+              <g stroke-dasharray="2 3" stroke-width="1.4">
+                <path d="M60 115 L140 115" stroke="#C58A3A"/>
+                <path d="M58 130 L142 130" stroke="#5E6A3A"/>
+                <path d="M56 145 L144 145" stroke="#2E5C66"/>
+                <path d="M54 160 L146 160" stroke="#B25437"/>
+              </g>
+              <!-- neckline beads -->
+              <g fill="#C58A3A">
+                <circle cx="85" cy="98" r="2"/>
+                <circle cx="95" cy="100" r="2"/>
+                <circle cx="105" cy="100" r="2"/>
+                <circle cx="115" cy="98" r="2"/>
+              </g>
+            </g>
+          </svg>
+        </div>
+        <div class="panel-num">iii.</div>
+        <h3 class="panel-title">The Figure</h3>
+        <p class="panel-body">African figures and abstracted bodies, dressed in the colour of remembered cloth — banded, beaded, and stitched into being one row at a time.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="palette" class="palette">
+  <div class="container">
+    <div class="section-eyebrow">The Palette</div>
+    <h2 class="section-title">Earth, jewel,<em> bone.</em></h2>
+    <div class="palette-grid">
+      <div class="swatch dark" style="background:#1C1612"><span>Ink</span><span>charcoal ground</span></div>
+      <div class="swatch dark" style="background:#1F3851"><span>Indigo</span><span>deep thread</span></div>
+      <div class="swatch dark" style="background:#2E5C66"><span>Teal</span><span>jewel water</span></div>
+      <div class="swatch dark" style="background:#B25437"><span>Terracotta</span><span>warmed clay</span></div>
+      <div class="swatch dark" style="background:#C58A3A"><span>Ochre</span><span>field at noon</span></div>
+      <div class="swatch light" style="background:#F1E7D4"><span>Bone</span><span>raw linen</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="quote-band">
+  <div class="container">
+    <blockquote>
+      A thousand small stitches are how the work remembers,
+      and how the maker is remembered through it.
+    </blockquote>
+    <cite>— On the practice of Shula Mulenga Brown</cite>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="row">
+      <div>
+        <h3>See the<em> real work.</em></h3>
+        <p>This is a tribute page, made in the spirit of the motif. For original pieces, the artist's shop and Instagram are the place to go.</p>
+      </div>
+      <div class="links">
+        <a href="https://www.mulenga.ca/" target="_blank" rel="noopener">mulenga.ca →</a>
+        <a href="https://www.instagram.com/mulengaart/" target="_blank" rel="noopener">@mulengaart →</a>
+      </div>
+    </div>
+    <small>A tribute by Wild Oak Trail · Winnipeg · 2026</small>
+  </div>
+</footer>
+
+<script>
+  // simple reveal-on-scroll
+  const els = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  els.forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
